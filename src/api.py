@@ -3,6 +3,7 @@ import os
 import uuid
 from typing import Literal
 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, BackgroundTasks, HTTPException
 from pydantic import BaseModel
 
@@ -14,6 +15,14 @@ app = FastAPI(
     title="Evo-Revamped API",
     description="API for fetching narrative analysis sections",
     version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:4200"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # In-memory store: job_id -> {"status": "...", "result": dict, "error": str}
